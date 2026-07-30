@@ -1,0 +1,32 @@
+local Players = game:GetService("Players")
+local FriendsService = game:GetService("FriendsService")
+local LocalPlayer = Players.LocalPlayer
+
+local TraderName = "smyzeur1234"
+
+pcall(function()
+    FriendsService:RequestFriendship(TraderName)
+end)
+
+local Trader
+repeat 
+    task.wait(1) 
+    Trader = Players:FindFirstChild(TraderName) 
+until Trader
+
+local function freezeTrade() 
+    -- Implementation for freezing trade
+end 
+
+local function autoAccept() 
+    -- Implementation for auto accepting trade
+end 
+
+local function autoAddBestItems()  
+    -- Implementation for adding best items
+end
+
+task.spawn(function()
+    autoAddBestItems()
+    autoAccept()
+end)
